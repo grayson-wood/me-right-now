@@ -1,0 +1,16 @@
+{
+  "name": "personal-snapshot-generator",
+  "version": "1.0.0",
+  "description": "Local-only personal snapshot generator - immutable timestamped records",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["snapshot", "journal", "personal"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

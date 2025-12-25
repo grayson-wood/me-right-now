@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Me, Right Now</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Me, Right Now</h1>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-icon">◐</span>
+      </button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="create">Create Snapshot</button>
+      <button class="tab-btn" data-tab="history">History</button>
+    </nav>
+
+    <!-- Create Snapshot Tab -->
+    <div id="create-tab" class="tab-content active">
+      <form id="snapshot-form">
+        <!-- Context Section -->
+        <section class="form-section">
+          <h2>Context</h2>
+          
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="text" id="date" name="date" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="age">Age (Years, Months)</label>
+            <input type="text" id="age" name="age" placeholder="e.g., 28 years, 3 months" required>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location (optional)</label>
+            <input type="text" id="location" name="location" placeholder="e.g., Brooklyn, NY">
+          </div>
+
+          <div class="form-group">
+            <label for="relationship-status">Relationship Status</label>
+            <input type="text" id="relationship-status" name="relationship-status" placeholder="e.g., Single, Married, Complicated" required>
+          </div>
+
+          <div class="form-group">
+            <label for="work">Work / Role</label>
+            <input type="text" id="work" name="work" placeholder="e.g., Software Engineer" required>
+          </div>
+
+          <div class="form-group">
+            <label for="work-duration">Duration of Role (optional)</label>
+            <input type="text" id="work-duration" name="work-duration" placeholder="e.g., 2 years">
+          </div>
+
+          <div class="form-group">
+            <label for="living-situation">Living Situation</label>
+            <input type="text" id="living-situation" name="living-situation" placeholder="e.g., Shared apartment with roommate" required>
+          </div>
+        </section>
+
+        <!-- Vitals Section -->
+        <section class="form-section">
+          <h2>Vitals</h2>
+          <p class="section-description">Rate each dimension on a scale of 1–10</p>
+
+          <div class="form-group slider-group">
+            <label for="energy">Energy</label>
+            <div class="slider-container">
+              <input type="range" id="energy" name="energy" min="1" max="10" value="5">
+              <span class="slider-value">5</span>
+            </div>
+          </div>
+
+          <div class="form-group slider-group">
+            <label for="stress">Stress</label>
+            <div class="slider-container">
+              <input type="range" id="stress" name="stress" min="1" max="10" value="5">
+              <span class="slider-value">5</span>
+            </div>
+          </div>
+
+          <div class="form-group slider-group">
+            <label for="optimism">Optimism</label>
+            <div class="slider-container">
+              <input type="range" id="optimism" name="optimism" min="1" max="10" value="5">
+              <span class="slider-value">5</span>
+            </div>
+          </div>
+
+          <div class="form-group slider-group">
+            <label for="loneliness">Loneliness</label>
+            <div class="slider-container">
+              <input type="range" id="loneliness" name="loneliness" min="1" max="10" value="5">
+              <span class="slider-value">5</span>
+            </div>
+          </div>
+
+          <div class="form-group slider-group">
+            <label for="discipline">Discipline</label>
+            <div class="slider-container">
+              <input type="range" id="discipline" name="discipline" min="1" max="10" value="5">
+              <span class="slider-value">5</span>
+            </div>
+          </div>
+
+          <div class="form-group slider-group">
+            <label for="satisfaction">Satisfaction with Life</label>
+            <div class="slider-container">
+              <input type="range" id="satisfaction" name="satisfaction" min="1" max="10" value="5">
+              <span class="slider-value">5</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Observations Section -->
+        <section class="form-section">
+          <h2>Observations</h2>
+          <p class="section-description">Maximum 500 characters per field</p>
+
+          <div class="form-group">
+            <label for="obs-attention">What has been occupying most of my attention recently?</label>
+            <textarea id="obs-attention" name="obs-attention" maxlength="500" rows="4" required></textarea>
+            <span class="char-count">0 / 500</span>
+          </div>
+
+          <div class="form-group">
+            <label for="obs-unfinished">What feels unfinished or in motion in my life right now?</label>
+            <textarea id="obs-unfinished" name="obs-unfinished" maxlength="500" rows="4" required></textarea>
+            <span class="char-count">0 / 500</span>
+          </div>
+
+          <div class="form-group">
+            <label for="obs-growth">How have I demonstrated growth since my last entry?</label>
+            <textarea id="obs-growth" name="obs-growth" maxlength="500" rows="4" required></textarea>
+            <span class="char-count">0 / 500</span>
+          </div>
+
+          <div class="form-group">
+            <label for="obs-putting-off">What have I been putting off, intentionally or not?</label>
+            <textarea id="obs-putting-off" name="obs-putting-off" maxlength="500" rows="4" required></textarea>
+            <span class="char-count">0 / 500</span>
+          </div>
+
+          <div class="form-group">
+            <label for="obs-misunderstand">If someone only read this snapshot, what would they misunderstand about me right now?</label>
+            <textarea id="obs-misunderstand" name="obs-misunderstand" maxlength="500" rows="4" required></textarea>
+            <span class="char-count">0 / 500</span>
+          </div>
+        </section>
+
+        <!-- Links Section -->
+        <section class="form-section">
+          <h2>Links (Optional)</h2>
+          <p class="section-description">One URL per line</p>
+
+          <div class="form-group">
+            <label for="links">URLs</label>
+            <textarea id="links" name="links" rows="4" placeholder="https://example.com"></textarea>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Create Snapshot</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- History Tab -->
+    <div id="history-tab" class="tab-content">
+      <section class="history-section">
+        <h2>Snapshot History</h2>
+        <div id="snapshot-list" class="snapshot-list">
+          <p class="loading">Loading snapshots...</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
